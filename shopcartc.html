@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Online Shopping</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+
+    background-color: #f1f3f6;
+
+    color: #212121;
+}
+
+
+
+/* ================= HEADER ================= */
+
+.header {
+    background-color: #2874f0;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 12px 5%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.logo {
+    width: 120px;
+}
+
+
+.logo h2 {
+    font-style: italic;
+}
+
+
+.logo p {
+    font-size: 11px;
+}
+
+
+.logo span {
+    color: #ffe500;
+}
+
+
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+
+    flex: 1;
+
+    max-width: 600px;
+}
+
+
+.search-box input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+
+.search-box button {
+    width: 50px;
+
+    border: none;
+
+    background-color: white;
+
+    cursor: pointer;
+}
+
+
+
+/* LOGIN */
+
+.login-btn {
+    padding: 9px 35px;
+
+    border: none;
+
+    background-color: white;
+
+    color: #2874f0;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+
+/* CART */
+
+.cart {
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+#cartCount {
+    background-color: #ff6161;
+
+    border-radius: 50%;
+
+    padding: 3px 7px;
+
+    font-size: 12px;
+}
+
+
+
+/* ================= CATEGORIES ================= */
+
+.categories {
+    background-color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 60px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+
+.categories div {
+    cursor: pointer;
+}
+
+
+.categories div:hover {
+    color: #2874f0;
+}
+
+
+.categories div:first-line {
+    font-size: 25px;
+}
+
+
+.categories p {
+    margin-top: 7px;
+
+    font-size: 14px;
+}
+
+
+
+/* ================= BANNER ================= */
+
+.banner {
+    margin: 15px auto;
+
+    width: 95%;
+
+    min-height: 220px;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 50px;
+
+    background: linear-gradient(
+        90deg,
+        #2874f0,
+        #6ba5ff
+    );
+
+    color: white;
+}
+
+
+.banner h1 {
+    font-size: 40px;
+
+    margin-bottom: 15px;
+}
+
+
+.banner p {
+    font-size: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+.banner button {
+    padding: 12px 30px;
+
+    border: none;
+
+    background-color: white;
+
+    color: #2874f0;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+
+/* ================= PRODUCTS ================= */
+
+.products-section {
+    width: 95%;
+
+    margin: 20px auto;
+
+    background-color: white;
+
+    padding: 25px;
+}
+
+
+.products-section h2 {
+    margin-bottom: 25px;
+}
+
+
+.product-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 20px;
+}
+
+
+.product {
+    position: relative;
+
+    border: 1px solid #eee;
+
+    padding: 15px;
+
+    text-align: center;
+
+    transition: 0.2s;
+}
+
+
+.product:hover {
+    box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.15);
+
+    transform: translateY(-3px);
+}
+
+
+.product img {
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+    margin-bottom: 15px;
+}
+
+
+.product h3 {
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+
+.rating {
+    color: green;
+
+    margin-bottom: 8px;
+}
+
+
+.price {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    display: inline-block;
+
+    margin-right: 5px;
+}
+
+
+.old-price {
+    text-decoration: line-through;
+
+    color: gray;
+
+    display: inline-block;
+}
+
+
+
+/* HEART */
+
+.heart {
+    position: absolute;
+
+    right: 10px;
+
+    top: 10px;
+
+    border: none;
+
+    background: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+
+.heart.active {
+    color: red;
+}
+
+
+
+/* ADD TO CART */
+
+.add-btn {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border: none;
+
+    background-color: #ff9f00;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.add-btn:hover {
+    background-color: #fb641b;
+}
+
+
+
+/* ================= CART ================= */
+
+.cart-section {
+    width: 95%;
+
+    margin: 20px auto;
+
+    background-color: white;
+
+    padding: 25px;
+}
+
+
+.cart-section h2 {
+    margin-bottom: 20px;
+}
+
+
+.cart-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+.remove-btn {
+    border: none;
+
+    background-color: #ff6161;
+
+    color: white;
+
+    padding: 6px 12px;
+
+    cursor: pointer;
+}
+
+
+.checkout-btn {
+    margin-top: 20px;
+
+    padding: 12px 25px;
+
+    border: none;
+
+    background-color: #2874f0;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    margin-top: 30px;
+
+    background-color: #172337;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 30px;
+
+    line-height: 30px;
+}
+
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+
+    .search-box {
+        order: 3;
+
+        width: 100%;
+    }
+
+
+    .categories {
+        gap: 20px;
+
+        overflow-x: auto;
+
+        justify-content: flex-start;
+    }
+
+
+    .banner {
+        padding: 30px;
+    }
+
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+
+    .banner p {
+        font-size: 16px;
+    }
+
+}</style>
+<script>/* ================= CART ================= */
+
+
+/*
+    This array stores
+    products added to cart.
+*/
+
+let cart = [];
+
+
+
+/*
+    Add product to cart
+*/
+
+function addToCart(name, price) {
+
+    const product = {
+
+        name: name,
+
+        price: price
+
+    };
+
+
+    cart.push(product);
+
+
+    updateCart();
+
+
+    alert(name + " added to cart!");
+}
+
+
+
+/*
+    Update cart
+*/
+
+function updateCart() {
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+
+    const cartTotal =
+        document.getElementById("cartTotal");
+
+
+    /*
+        Update number of products
+    */
+
+    cartCount.innerText = cart.length;
+
+
+
+    /*
+        If cart is empty
+    */
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            "<p>Your cart is empty.</p>";
+
+        cartTotal.innerText = "0";
+
+        return;
+    }
+
+
+
+    /*
+        Calculate total
+    */
+
+    let total = 0;
+
+
+    cartItems.innerHTML = "";
+
+
+
+    /*
+        Display every product
+    */
+
+    cart.forEach(function(product, index) {
+
+        total += product.price;
+
+
+        const item =
+            document.createElement("div");
+
+
+        item.className = "cart-item";
+
+
+        item.innerHTML = `
+
+            <span>
+                ${product.name}
+            </span>
+
+            <span>
+                ₹${product.price}
+            </span>
+
+            <button
+                class="remove-btn"
+                onclick="removeFromCart(${index})"
+            >
+                Remove
+            </button>
+
+        `;
+
+
+        cartItems.appendChild(item);
+
+    });
+
+
+
+    /*
+        Display total
+    */
+
+    cartTotal.innerText = total;
+
+}
+
+
+
+/* ================= REMOVE ================= */
+
+
+/*
+    Remove product from cart
+*/
+
+function removeFromCart(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+
+
+/* ================= WISHLIST ================= */
+
+
+/*
+    Add/remove product from wishlist
+*/
+
+function addWishlist(button) {
+
+    button.classList.toggle("active");
+
+
+    if (button.classList.contains("active")) {
+
+        button.innerText = "♥";
+
+    }
+
+    else {
+
+        button.innerText = "♡";
+
+    }
+
+}
+
+
+
+/* ================= SEARCH ================= */
+
+
+/*
+    Search products
+*/
+
+function searchProducts() {
+
+    const searchText =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+
+    const products =
+        document.querySelectorAll(".product");
+
+
+    products.forEach(function(product) {
+
+        const productName =
+            product
+            .getAttribute("data-name")
+            .toLowerCase();
+
+
+        if (
+            productName.includes(searchText)
+        ) {
+
+            product.style.display = "block";
+
+        }
+
+        else {
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+
+/* ================= CHECKOUT ================= */
+
+
+/*
+    Checkout button
+*/
+
+function checkout() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+    }
+
+
+    alert(
+        "Order placed successfully! 🎉"
+    );
+
+
+    cart = [];
+
+
+    updateCart();
+
+}</script>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <h2>ShopKart</h2>
+
+            <p>Explore <span>Plus</span></p>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for products, brands and more"
+            >
+
+            <button onclick="searchProducts()">
+                🔍
+            </button>
+
+        </div>
+
+
+        <button class="login-btn">
+            Login
+        </button>
+
+
+        <div class="cart">
+
+            🛒 Cart
+
+            <span id="cartCount">
+                0
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <div class="categories">
+
+        <div>
+            📱
+            <p>Mobiles</p>
+        </div>
+
+        <div>
+            💻
+            <p>Electronics</p>
+        </div>
+
+        <div>
+            👕
+            <p>Fashion</p>
+        </div>
+
+        <div>
+            🏠
+            <p>Home</p>
+        </div>
+
+        <div>
+            📺
+            <p>Appliances</p>
+        </div>
+
+        <div>
+            🎮
+            <p>Gaming</p>
+        </div>
+
+        <div>
+            🛒
+            <p>Grocery</p>
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= BANNER ================= -->
+
+    <section class="banner">
+
+        <div>
+
+            <h1>Big Shopping Days</h1>
+
+            <p>
+                Great deals on your favourite products
+            </p>
+
+            <button>
+                Shop Now
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="products-section">
+
+        <h2>Best Deals</h2>
+
+
+        <div
+            class="product-container"
+            id="productContainer"
+        >
+
+
+            <!-- PRODUCT 1 -->
+
+            <div
+                class="product"
+                data-name="Smartphone"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=1"
+                    alt="Smartphone"
+                >
+
+                <h3>Smartphone</h3>
+
+                <p class="rating">
+                    ⭐ 4.4
+                </p>
+
+                <p class="price">
+                    ₹14,999
+                </p>
+
+                <p class="old-price">
+                    ₹19,999
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Smartphone', 14999)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUCT 2 -->
+
+            <div
+                class="product"
+                data-name="Laptop"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=2"
+                    alt="Laptop"
+                >
+
+                <h3>Laptop</h3>
+
+                <p class="rating">
+                    ⭐ 4.6
+                </p>
+
+                <p class="price">
+                    ₹49,999
+                </p>
+
+                <p class="old-price">
+                    ₹65,999
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Laptop', 49999)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUCT 3 -->
+
+            <div
+                class="product"
+                data-name="Headphones"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=3"
+                    alt="Headphones"
+                >
+
+                <h3>Wireless Headphones</h3>
+
+                <p class="rating">
+                    ⭐ 4.3
+                </p>
+
+                <p class="price">
+                    ₹1,999
+                </p>
+
+                <p class="old-price">
+                    ₹3,999
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Headphones', 1999)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUCT 4 -->
+
+            <div
+                class="product"
+                data-name="Smart Watch"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=4"
+                    alt="Smart Watch"
+                >
+
+                <h3>Smart Watch</h3>
+
+                <p class="rating">
+                    ⭐ 4.2
+                </p>
+
+                <p class="price">
+                    ₹2,499
+                </p>
+
+                <p class="old-price">
+                    ₹4,999
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Smart Watch', 2499)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUCT 5 -->
+
+            <div
+                class="product"
+                data-name="Shoes"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=5"
+                    alt="Shoes"
+                >
+
+                <h3>Running Shoes</h3>
+
+                <p class="rating">
+                    ⭐ 4.5
+                </p>
+
+                <p class="price">
+                    ₹1,799
+                </p>
+
+                <p class="old-price">
+                    ₹3,499
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Running Shoes', 1799)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+
+            <!-- PRODUCT 6 -->
+
+            <div
+                class="product"
+                data-name="Camera"
+            >
+
+                <button
+                    class="heart"
+                    onclick="addWishlist(this)"
+                >
+                    ♡
+                </button>
+
+                <img
+                    src="https://picsum.photos/250/200?random=6"
+                    alt="Camera"
+                >
+
+                <h3>Digital Camera</h3>
+
+                <p class="rating">
+                    ⭐ 4.7
+                </p>
+
+                <p class="price">
+                    ₹39,999
+                </p>
+
+                <p class="old-price">
+                    ₹49,999
+                </p>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart('Digital Camera', 39999)"
+                >
+                    Add to Cart
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= CART ================= -->
+
+    <section class="cart-section">
+
+        <h2>Your Cart</h2>
+
+
+        <div id="cartItems">
+
+            <p>
+                Your cart is empty.
+            </p>
+
+        </div>
+
+
+        <h3>
+            Total:
+            ₹<span id="cartTotal">0</span>
+        </h3>
+
+
+        <button
+            class="checkout-btn"
+            onclick="checkout()"
+        >
+            Proceed to Checkout
+        </button>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 ShopKart
+        </p>
+
+        <p>
+            About | Contact | Help | Privacy
+        </p>
+
+    </footer>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
